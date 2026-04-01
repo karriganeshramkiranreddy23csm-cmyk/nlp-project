@@ -1,0 +1,53 @@
+
+======================================================================
+  1 - Basic Example
+======================================================================
+
+  Original : "Hello World! This is an NLP project. It's amazing, isn't it?"
+  Sentences: ['hello world', 'nlp project', 'amazing']
+  Tokens   : [['hello', 'world'], ['nlp', 'project'], ['amazing']]
+
+  JSON output:
+{
+  "original": "Hello World! This is an NLP project. It's amazing, isn't it?",
+  "sentences": [
+    "hello world",
+    "nlp project",
+    "amazing"
+  ],
+  "tokens": [
+    [
+      "hello",
+      "world"
+    ],
+    [
+      "nlp",
+      "project"
+    ],
+    [
+      "amazing"
+    ]
+  ]
+}
+
+======================================================================
+  2 - Custom Configuration (no stopwords, no lemmatization)
+======================================================================
+
+  Original : 'The runners were running quickly through the beautiful gardens.'
+  Sentences: ['the runners were running quickly through the beautiful gardens']
+  Tokens   : [['the', 'runners', 'were', 'running', 'quickly', 'through', 'the', 'beautiful', 'gardens']]
+
+
+======================================================================
+  3 - Edge Cases (whitespace, numbers)
+======================================================================
+
+  Original : '   Wow!!!   There are 12345 reasons    to love NLP...   really???   '
+  Sentences: ['wow', 'reason love nlp']
+  Tokens   : [['wow'], ['reason', 'love', 'nlp']]
+
+
+======================================================================
+  4 - Emoji Handling
+======================================================================

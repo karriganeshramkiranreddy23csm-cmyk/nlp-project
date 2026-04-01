@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLP Preprocessing Pipeline</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <main class="container">
+        <header class="header">
+            <h1>NLP Text Preprocessor</h1>
+            <p>Clean, normalize, and tokenize your textual data powerfully.</p>
+        </header>
+
+        <section class="app-grid">
+            <div class="card input-section">
+                <h2>Raw Data</h2>
+                
+                <textarea id="raw-text" placeholder="Paste your raw text, corpus, or prompt here... Try mixing emojis like 😊, spaces, and numbers like 12345!"></textarea>
+                
+                <div class="settings">
+                    <h3>Processing Configuration</h3>
+                    
+                    <div class="toggle-grid">
+                        <label class="toggle">
+                            <input type="checkbox" id="conf-lowercase" checked>
+                            <span class="slider"></span>
+                            <span class="label-text">Lowercase</span>
+                        </label>
+
+                        <label class="toggle">
+                            <input type="checkbox" id="conf-punctuation" checked>
+                            <span class="slider"></span>
+                            <span class="label-text">Remove Punctuation</span>
+                        </label>
+
+                        <label class="toggle">
+                            <input type="checkbox" id="conf-stopwords" checked>
+                            <span class="slider"></span>
+                            <span class="label-text">Remove Stopwords</span>
+                        </label>
+
+                        <label class="toggle">
+                            <input type="checkbox" id="conf-numbers">
+                            <span class="slider"></span>
+                            <span class="label-text">Remove Numbers</span>
+                        </label>
+
+                        <label class="toggle">
+                            <input type="checkbox" id="conf-lemmatize" checked>
+                            <span class="slider"></span>
+                            <span class="label-text">Lemmatize</span>
+                        </label>
+                    </div>
+
+                    <div class="select-group">
+                        <label for="conf-emojis">Emoji Handling</label>
+                        <select id="conf-emojis">
+                            <option value="remove" selected>Remove Emojis</option>
+                            <option value="demojize">Demojize (Convert to Text)</option>
+                            <option value="keep">Keep Emojis</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="process-btn" class="primary-btn">
+                    <span>Process Text</span>
+                    <div class="loader" id="btn-loader" style="display: none;"></div>
+                </button>
+            </div>
+
+            <div class="card output-section">
+                <h2>Output Structure</h2>
+                
+                <div id="empty-state" class="empty-state">
+                    <p>Processed results will appear here.</p>
+                </div>
+
+                <div id="results" class="results" style="display: none;">
+                    <div class="result-block">
+                        <h3>Sentences</h3>
+                        <div id="sentences-output" class="pill-container"></div>
+                    </div>
+                    
+                    <div class="result-block">
+                        <h3>Tokens</h3>
+                        <div id="tokens-output" class="nested-pill-container"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
